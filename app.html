@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guardian Paws - Plataforma de Denúncia de Maus-Tratos a Animais</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0b;
+            color: #e4e4e7;
+            overflow-x: hidden;
+        }
+
+        .App {
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Landing Page */
+        .landing-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a0b 0%, #1a1a1f 100%);
+        }
+
+        .hero-section {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            padding: 2rem 4rem;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            z-index: 1;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-icon {
+            display: inline-flex;
+            padding: 1rem;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 20px;
+            color: #10b981;
+            backdrop-filter: blur(10px);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            font-size: 3rem;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #a1a1aa;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            color: #71717a;
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-btn {
+            font-size: 1.125rem;
+            padding: 1.5rem 2.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .hero-btn-primary {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+        }
+
+        .hero-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.4);
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        }
+
+        .hero-image {
+            z-index: 1;
+            animation: fadeInRight 0.8s ease-out;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            border-radius: 30px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Anonymous Section */
+        .anonymous-section {
+            padding: 4rem;
+            background: #0f0f11;
+            position: relative;
+        }
+
+        .anonymous-card {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(26, 26, 31, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+            border-radius: 1rem;
+        }
+
+        .card-header {
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 1rem;
+        }
+
+        .card-header-content {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .card-header-icon {
+            color: #34d399;
+            font-size: 2rem;
+        }
+
+        .card-header-text h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .card-header-text p {
+            color: #a1a1aa;
+            font-size: 0.875rem;
+            margin: 0;
+        }
+
+        /* Auth Page */
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #0a0a0b 0%, #1a1a1f 100%);
+            position: relative;
+        }
+
+        .auth-page::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 450px;
+            animation: fadeInUp 0.6s ease-out;
+            z-index: 1;
+        }
+
+        .auth-card {
+            background: rgba(26, 26, 31, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+            padding: 2rem;
+            border-radius: 1rem;
+        }
+
+        .auth-icon {
+            display: inline-flex;
+            padding: 1rem;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 16px;
+            color: #10b981;
+            margin: 0 auto 1rem;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            font-size: 2rem;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .auth-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #e4e4e7;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .auth-switch {
+            margin-top: 1.5rem;
+            text-align: center;
+            color: #71717a;
+        }
+
+        .auth-link {
+            background: none;
+            border: none;
+            color: #10b981;
+            cursor: pointer;
+            font-weight: 600;
+            margin-left: 0.5rem;
+            transition: color 0.2s;
+        }
+
+        .auth-link:hover {
+            color: #34d399;
+            text-decoration: underline;
+        }
+
+        .auth-back {
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .back-link {
+            background: none;
+            border: none;
+            color: #71717a;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: #a1a1aa;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            min-height: 100vh;
+            background: #0a0a0b;
+        }
+
+        .dashboard-header {
+            background: rgba(26, 26, 31, 0.6);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #10b981;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 1rem;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 12px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            font-weight: 500;
+        }
+
+        .logout-btn {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
+            color: #e4e4e7;
+            transition: background 0.2s, border-color 0.2s;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .dashboard-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(26, 26, 31, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.2s;
+            padding: 1.5rem;
+            border-radius: 1rem;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        .stat-label {
+            color: #71717a;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #10b981;
+        }
+
+        .dashboard-tabs {
+            background: rgba(26, 26, 31, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .tabs-list {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.25rem;
+            border-radius: 10px;
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tab-button {
+            background: transparent;
+            border: none;
+            color: #71717a;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .tab-button.active {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .report-form-card {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .report-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.2s, border-color 0.2s;
+            padding: 1.5rem;
+            border-radius: 1rem;
+        }
+
+        .report-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: white;
+            border: none;
+        }
+
+        .badge-baixa {
+            background-color: #3b82f6;
+        }
+
+        .badge-media {
+            background-color: #eab308;
+        }
+
+        .badge-alta {
+            background-color: #ef4444;
+        }
+
+        .badge-pendente {
+            background-color: #f97316;
+        }
+
+        .badge-em_analise {
+            background-color: #3b82f6;
+        }
+
+        .badge-resolvido {
+            background-color: #22c55e;
+        }
+
+        .report-label {
+            font-size: 0.875rem;
+            color: #71717a;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .report-text {
+            color: #e4e4e7;
+            line-height: 1.6;
+        }
+
+        .report-actions {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .empty-state {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            color: #71717a;
+        }
+
+        /* Form Elements */
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #a1a1aa;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e4e4e7;
+            transition: border-color 0.2s, background 0.2s;
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            width: 100%;
+            font-family: inherit;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-input:focus {
+            border-color: #10b981;
+            background: rgba(0, 0, 0, 0.4);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            font-weight: 600;
+            border: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            background: #10b981;
+            color: white;
+            z-index: 1000;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .toast.error {
+            background: #ef4444;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+                padding: 2rem;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reports-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-section {
+                padding: 1rem;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="App" id="app"></div>
+
+    <script>
+        // Configuração do backend
+        const BACKEND_URL = 'https://8000-i3t6sszewiyrne1wltjoq-ca4ee120.manusvm.computer';
+        const API = `${BACKEND_URL}/api`;
+
+        // Estado global da aplicação
+        let appState = {
+            user: null,
+            token: localStorage.getItem('token'),
+            showAuth: false,
+            isLogin: true,
+            reports: [],
+            stats: { total: 0, pendente: 0, resolvido: 0 },
+            activeTab: 'reports'
+        };
+
+        // Função para mostrar toast
+        function showToast(message, isError = false) {
+            const toast = document.createElement('div');
+            toast.className = `toast ${isError ? 'error' : ''}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Função para fazer requisições ao backend
+        async function apiCall(endpoint, method = 'GET', data = null) {
+            const options = {
+                method,
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(appState.token && { 'Authorization': `Bearer ${appState.token}` })
+                }
+            };
+
+            if (data) {
+                options.body = JSON.stringify(data);
+            }
+
+            try {
+                const response = await fetch(`${API}${endpoint}`, options);
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.detail || 'Erro na requisição');
+                }
+                return await response.json();
+            } catch (error) {
+                showToast(error.message, true);
+                throw error;
+            }
+        }
+
+        // Função para buscar dados do usuário
+        async function fetchUser() {
+            try {
+                const user = await apiCall('/auth/me');
+                appState.user = user;
+                await fetchReports();
+                await fetchStats();
+                render();
+            } catch (error) {
+                logout();
+            }
+        }
+
+        // Função para buscar denúncias
+        async function fetchReports() {
+            try {
+                const reports = await apiCall('/reports');
+                appState.reports = reports;
+            } catch (error) {
+                console.error('Erro ao buscar denúncias:', error);
+            }
+        }
+
+        // Função para buscar estatísticas
+        async function fetchStats() {
+            try {
+                const stats = await apiCall('/stats');
+                appState.stats = stats;
+            } catch (error) {
+                console.error('Erro ao buscar estatísticas:', error);
+            }
+        }
+
+        // Função para fazer login/cadastro
+        async function handleAuth(e) {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData);
+
+            try {
+                const endpoint = appState.isLogin ? '/auth/login' : '/auth/register';
+                const payload = appState.isLogin 
+                    ? { email: data.email, password: data.password }
+                    : data;
+
+                const response = await apiCall(endpoint, 'POST', payload);
+                appState.token = response.token;
+                appState.user = response.user;
+                localStorage.setItem('token', response.token);
+                appState.showAuth = false;
+                showToast(appState.isLogin ? 'Login realizado com sucesso!' : 'Cadastro realizado com sucesso!');
+                await fetchUser();
+            } catch (error) {
+                console.error('Erro na autenticação:', error);
+            }
+        }
+
+        // Função para enviar denúncia anônima
+        async function handleAnonymousReport(e) {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+            const data = {
+                animal_type: formData.get('animal_type'),
+                location: formData.get('location'),
+                description: formData.get('description'),
+                severity: formData.get('severity'),
+                is_anonymous: true,
+                reporter_name: '',
+                reporter_contact: ''
+            };
+
+            try {
+                await apiCall('/reports/anonymous', 'POST', data);
+                showToast('Denúncia anônima enviada com sucesso!');
+                form.reset();
+            } catch (error) {
+                console.error('Erro ao enviar denúncia:', error);
+            }
+        }
+
+        // Função para enviar denúncia logado
+        async function handleLoggedReport(e) {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+            const data = {
+                animal_type: formData.get('animal_type'),
+                location: formData.get('location'),
+                description: formData.get('description'),
+                severity: formData.get('severity'),
+                is_anonymous: false,
+                reporter_name: appState.user.name,
+                reporter_contact: appState.user.email
+            };
+
+            try {
+                await apiCall('/reports', 'POST', data);
+                showToast('Denúncia enviada com sucesso!');
+                form.reset();
+                await fetchReports();
+                await fetchStats();
+            } catch (error) {
+                console.error('Erro ao enviar denúncia:', error);
+            }
+        }
+
+        // Função para atualizar status da denúncia
+        async function updateReportStatus(reportId, status) {
+            try {
+                await apiCall(`/reports/${reportId}`, 'PATCH', { status });
+                showToast('Status atualizado!');
+                await fetchReports();
+                await fetchStats();
+            } catch (error) {
+                console.error('Erro ao atualizar status:', error);
+            }
+        }
+
+        // Função para fazer logout
+        function logout() {
+            appState.token = null;
+            appState.user = null;
+            localStorage.removeItem('token');
+            appState.reports = [];
+            appState.showAuth = false;
+            showToast('Logout realizado');
+            render();
+        }
+
+        // Função para renderizar a página de landing
+        function renderLanding() {
+            return `
+                <div class="landing-page">
+                    <div class="hero-section">
+                        <div class="hero-content">
+                            <div class="hero-icon">🐾</div>
+                            <h1 class="hero-title">Guardian Paws</h1>
+                            <p class="hero-subtitle">Plataforma de Denúncia de Maus-Tratos a Animais</p>
+                            <p class="hero-description">
+                                Ajude a proteger os animais. Denuncie casos de maus-tratos de forma anônima ou identificada.
+                                Juntos podemos fazer a diferença.
+                            </p>
+                            <div class="hero-buttons">
+                                <button class="hero-btn hero-btn-primary" onclick="appState.showAuth = true; render();">
+                                    👤 Entrar / Cadastrar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="hero-image">
+                            <img
+                                src="https://images.unsplash.com/photo-1592664858934-40ca080ab56b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwxfHxhbmltYWwlMjBwcm90ZWN0aW9ufGVufDB8fHx8MTc2Mjg2OTU3OXww&ixlib=rb-4.1.0&q=85"
+                                alt="Animal Protection"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="anonymous-section">
+                        <div class="anonymous-card">
+                            <div class="card-header">
+                                <div class="card-header-content">
+                                    <div class="card-header-icon">🛡️</div>
+                                    <div class="card-header-text">
+                                        <h2>Denúncia Anônima</h2>
+                                        <p>Sua identidade será protegida</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <form onsubmit="handleAnonymousReport(event)">
+                                    <div class="form-group">
+                                        <label class="form-label">Tipo de Animal</label>
+                                        <input
+                                            type="text"
+                                            name="animal_type"
+                                            placeholder="Ex: Cachorro, Gato, Cavalo..."
+                                            required
+                                            class="form-input"
+                                        />
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Localização</label>
+                                        <input
+                                            type="text"
+                                            name="location"
+                                            placeholder="Endereço ou local aproximado"
+                                            required
+                                            class="form-input"
+                                        />
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Descrição do Caso</label>
+                                        <textarea
+                                            name="description"
+                                            placeholder="Descreva detalhadamente o que você presenciou..."
+                                            required
+                                            rows="5"
+                                            class="form-input"
+                                            style="resize: vertical;"
+                                        ></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Gravidade</label>
+                                        <select name="severity" class="form-input">
+                                            <option value="baixa">Baixa</option>
+                                            <option value="media" selected>Média</option>
+                                            <option value="alta">Alta - Urgente</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="submit-btn">
+                                        Enviar Denúncia Anônima
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Função para renderizar a página de autenticação
+        function renderAuth() {
+            return `
+                <div class="auth-page">
+                    <div class="auth-container">
+                        <div class="auth-card">
+                            <div class="auth-icon">🔐</div>
+                            <h2 class="auth-title">${appState.isLogin ? 'Login' : 'Cadastro'}</h2>
+                            <form onsubmit="handleAuth(event)">
+                                ${!appState.isLogin ? `
+                                    <div class="form-group">
+                                        <label class="form-label">Nome</label>
+                                        <input
+                                            type="text"
+                                            name="name"
+                                            placeholder="Seu nome completo"
+                                            required
+                                            class="form-input"
+                                        />
+                                    </div>
+                                ` : ''}
+                                <div class="form-group">
+                                    <label class="form-label">Email</label>
+                                    <input
+                                        type="email"
+                                        name="email"
+                                        placeholder="seu@email.com"
+                                        required
+                                        class="form-input"
+                                    />
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Senha</label>
+                                    <input
+                                        type="password"
+                                        name="password"
+                                        placeholder="Sua senha"
+                                        required
+                                        class="form-input"
+                                    />
+                                </div>
+                                <button type="submit" class="submit-btn">
+                                    ${appState.isLogin ? 'Entrar' : 'Cadastrar'}
+                                </button>
+                            </form>
+                            <div class="auth-switch">
+                                ${appState.isLogin ? 'Não tem conta?' : 'Já tem conta?'}
+                                <button class="auth-link" onclick="appState.isLogin = !appState.isLogin; render();">
+                                    ${appState.isLogin ? 'Cadastre-se' : 'Faça login'}
+                                </button>
+                            </div>
+                            <div class="auth-back">
+                                <button class="back-link" onclick="appState.showAuth = false; render();">
+                                    ← Voltar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Função para renderizar o dashboard
+        function renderDashboard() {
+            return `
+                <div class="dashboard">
+                    <div class="dashboard-header">
+                        <div class="header-content">
+                            <h1 class="header-title">Guardian Paws</h1>
+                            <div style="display: flex; gap: 1rem; align-items: center;">
+                                <div class="user-info">
+                                    👤 ${appState.user.name}
+                                </div>
+                                <button class="logout-btn" onclick="logout(); render();">
+                                    Logout
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-content">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-label">Total de Denúncias</div>
+                                <div class="stat-value">${appState.stats.total}</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Pendentes</div>
+                                <div class="stat-value">${appState.stats.pendente}</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Resolvidas</div>
+                                <div class="stat-value">${appState.stats.resolvido}</div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-tabs">
+                            <div class="tabs-list">
+                                <button class="tab-button ${appState.activeTab === 'reports' ? 'active' : ''}" onclick="appState.activeTab = 'reports'; render();">
+                                    📋 Denúncias
+                                </button>
+                                <button class="tab-button ${appState.activeTab === 'new' ? 'active' : ''}" onclick="appState.activeTab = 'new'; render();">
+                                    ➕ Nova Denúncia
+                                </button>
+                            </div>
+
+                            <div class="tab-content ${appState.activeTab === 'reports' ? 'active' : ''}">
+                                ${appState.reports.length > 0 ? `
+                                    <div class="reports-grid">
+                                        ${appState.reports.map(report => `
+                                            <div class="report-card">
+                                                <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+                                                    <span class="badge badge-${report.severity}">${report.severity}</span>
+                                                    <span class="badge badge-${report.status}">${report.status}</span>
+                                                    ${report.is_anonymous ? '<span class="badge" style="background-color: #10b981;">Anônimo</span>' : ''}
+                                                </div>
+                                                <div class="report-label">Tipo de Animal</div>
+                                                <div class="report-text">${report.animal_type}</div>
+                                                <div class="report-label" style="margin-top: 1rem;">Localização</div>
+                                                <div class="report-text">${report.location}</div>
+                                                <div class="report-label" style="margin-top: 1rem;">Descrição</div>
+                                                <div class="report-text">${report.description}</div>
+                                                <div class="report-actions">
+                                                    <label class="form-label">Atualizar Status</label>
+                                                    <select class="form-input" onchange="updateReportStatus('${report.id}', this.value)">
+                                                        <option value="pendente" ${report.status === 'pendente' ? 'selected' : ''}>Pendente</option>
+                                                        <option value="em_analise" ${report.status === 'em_analise' ? 'selected' : ''}>Em Análise</option>
+                                                        <option value="resolvido" ${report.status === 'resolvido' ? 'selected' : ''}>Resolvido</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                ` : `
+                                    <div class="empty-state">
+                                        Nenhuma denúncia encontrada
+                                    </div>
+                                `}
+                            </div>
+
+                            <div class="tab-content ${appState.activeTab === 'new' ? 'active' : ''}">
+                                <div class="report-form-card">
+                                    <h3 style="color: #e4e4e7; margin-bottom: 1.5rem;">Nova Denúncia</h3>
+                                    <form onsubmit="handleLoggedReport(event)">
+                                        <div class="form-group">
+                                            <label class="form-label">Tipo de Animal</label>
+                                            <input
+                                                type="text"
+                                                name="animal_type"
+                                                placeholder="Ex: Cachorro, Gato, Cavalo..."
+                                                required
+                                                class="form-input"
+                                            />
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Localização</label>
+                                            <input
+                                                type="text"
+                                                name="location"
+                                                placeholder="Endereço ou local aproximado"
+                                                required
+                                                class="form-input"
+                                            />
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Descrição do Caso</label>
+                                            <textarea
+                                                name="description"
+                                                placeholder="Descreva detalhadamente o que você presenciou..."
+                                                required
+                                                rows="5"
+                                                class="form-input"
+                                                style="resize: vertical;"
+                                            ></textarea>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Gravidade</label>
+                                            <select name="severity" class="form-input">
+                                                <option value="baixa">Baixa</option>
+                                                <option value="media" selected>Média</option>
+                                                <option value="alta">Alta - Urgente</option>
+                                            </select>
+                                        </div>
+                                        <button type="submit" class="submit-btn">
+                                            Enviar Denúncia
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Função principal de renderização
+        function render() {
+            const app = document.getElementById('app');
+            
+            if (appState.showAuth) {
+                app.innerHTML = renderAuth();
+            } else if (appState.user) {
+                app.innerHTML = renderDashboard();
+            } else {
+                app.innerHTML = renderLanding();
+            }
+        }
+
+        // Inicializar a aplicação
+        window.addEventListener('DOMContentLoaded', () => {
+            if (appState.token) {
+                fetchUser();
+            } else {
+                render();
+            }
+        });
+    </script>
+</body>
+</html>
